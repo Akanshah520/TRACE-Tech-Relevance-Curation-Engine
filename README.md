@@ -3,7 +3,7 @@
 # 🎯 TRACE
 ### Tech Relevance & Curation Engine
 
-*A fully automated pipeline that scrapes, scores, and summarizes daily tech news — delivered to your inbox every morning, for $0/month.*
+*A fully automated pipeline that collects, ranks, and summarizes daily tech news — delivered to your inbox every morning, for $0/month.*
 
 
 
@@ -22,27 +22,29 @@ Tech news moves faster than anyone can read. Most curation is either heavily pai
 ## ⚙️ How It Works
 
 ```
-┌──────────────┐     ┌───────────────┐     ┌────────────────┐     ┌──────────────┐
-│    SCRAPE    │ ──▶ │    FILTER     │ ──▶ │   SUMMARIZE    │ ──▶ │    DELIVER   │
-│              │     │               │     │                │     │              │
-│  5 sources,  │     │  LLM scores   │     │  LLM condenses │     │  Styled HTML │
-│  ~50-55      │     │  every article│     │  the top 5     │     │  digest with │
-│  articles/day│     │  on 3 impact  │     │  into 5 tight  │     │  color-coded │
-│              │     │  dimensions   │     │  bullets       │     │  impact tags │
-└──────────────┘     └───────────────┘     └────────────────┘     └──────────────┘
+SCRAPE            →  RANK               →  SUMMARIZE          →  DELIVER
+12 sources,          LLM picks the best    Two lines each,       HTML email: top 5,
+last 36 hours,       10 and scores them    from the article's    plus up to 5 more
+already-sent         on 3 impact axes      feed description      worth a look
+stories removed
 ```
 
-Triggered daily by a **GitHub Actions cron job**  runs entirely on GitHub's infrastructure. No server, no local machine, no manual step. It just shows up.
+**Every morning:** the top 5 stories, then up to 5 more that were relevant but missed the cut. A story is never emailed on two different mornings.
+
+**Sunday evening:** a second email recaps the biggest stories of the week. Each is marked with the day it was emailed, or "New to you" if the daily mails missed it.
+
+Triggered by **GitHub Actions cron jobs**, it runs entirely on GitHub's infrastructure. No server, no local machine, no manual step. It just shows up.
 
 ---
 
 ## ✨ Features
 
-- 🔍 **Multi-source aggregation**: Hacker News, arXiv AI, TechCrunch, The Verge, and Ars Technica, scraped and normalized into one unified stream
-- 🧠 **Multi-dimensional LLM filtering**: every article is scored 1–10 across three independent axes (**architecture impact**, **market impact**, **job relevance**), not ranked by popularity or recency
-- 📉 **~90% noise reduction**: ~50-55 raw articles filtered down to the 5 that actually matter, daily
-- ✍️ **Tight, consistent summarization**: 5 bullets, one sentence each, no filler
-- 📬 **Designed HTML digest**: card-based layout, color-coded impact badges, not a plain-text dump
+- 🔍 **12 sources**: industry news (Hacker News, TechCrunch, The Verge, Ars Technica, MIT Technology Review), AI labs (OpenAI, Google DeepMind, Hugging Face), engineering (InfoQ, GitHub Blog, Simon Willison) and research (arXiv AI)
+- 🧩 **One broken source never stops the run**: it is skipped and logged
+- 🧠 **LLM ranking on three axes**: each pick is scored 1–10 on **architecture**, **market** and **job** impact
+- 🔗 **Links come from the source, never the LLM**: the model only returns article numbers, so it can't invent a URL
+- ✍️ **Two-line summaries** written from the feed's own description, under a clickable title
+- 🗓️ **Sunday recap** built from a rolling 10-day history
 - 👥 **Configurable delivery**: toggle between single-recipient and multi-recipient delivery via one environment variable
 - ⏰ **Fully unattended automation**: GitHub Actions cron, daily, zero manual triggering required
 - 💰 **$0/month**: built entirely on free-tier infrastructure (Groq's free API tier + GitHub Actions' free CI/CD minutes)
@@ -53,8 +55,8 @@ Triggered daily by a **GitHub Actions cron job**  runs entirely on GitHub's infr
 
 | Layer | Technology | Why This Choice |
 |---|---|---|
-| Scraping | `requests`, `BeautifulSoup`, `feedparser` | HTML scraping for sources without feeds; RSS parsing for the rest — more stable than scraping raw HTML wherever a feed is available |
-| Filtering & Summarization | Groq API (`llama-3.3-70b-versatile`) | Fast, free-tier inference; deliberately *not* a heavyweight reasoning model — ranking and summarization don't need one, and a lighter model returns in seconds instead of timing out |
+| Scraping | `requests`, `BeautifulSoup`, `feedparser` | HTML scraping for Hacker News; RSS for the other 11 — more stable than scraping raw HTML wherever a feed is available |
+| Filtering & Summarization | Groq API (`openai/gpt-oss-120b`, low reasoning effort) | Fast, free-tier inference. Ranking and summarizing don't need long reasoning, so effort is set to low |
 | Email | Gmail SMTP (`smtplib`) | No third-party email service dependency; secured via app-specific passwords |
 | Scheduling | GitHub Actions (`cron`) | Free tier, no server to maintain, runs whether or not any machine of mine is on |
 | Secrets | GitHub Encrypted Secrets / local `.env` | Credentials never touch source control, verified via `.gitignore` |
@@ -68,16 +70,19 @@ tech_news_agent/
 ├── .github/
 │   └── workflows/
 │       └── daily_trace.yml      # Cron schedule + CI/CD pipeline definition
-├── scraper.py                    # Stage 1 — pulls & normalizes articles from all 5 sources
-├── filter_agent.py                # Stage 2 — LLM scores every article on 3 impact axes
-├── summarizer.py                  # Stage 3 — condenses the top 5 into clean bullets
-├── email_sender.py                # Stage 4 — builds & sends the styled digest
-├── main.py                        # Orchestrates all 4 stages in sequence
+├── scraper.py                    # Stage 1: collects recent articles (add a source in one line)
+├── filter_agent.py               # Stage 2: LLM ranks and scores the best 10
+├── summarizer.py                 # Stage 3: two-line summary per article
+├── email_sender.py               # Stage 4: builds & sends the email
+├── llm.py                        # Groq calls, with retries for rate limits
+├── history.py                    # Remembers recent articles in data/history.json
+├── main.py                       # Runs the daily digest or the weekly recap
+├── tests/                        # Offline tests
 ├── requirements.txt               # Locked dependency versions
 └── .gitignore                     # Excludes .env and venv/ from version control
 ```
 
-Every stage is independently runnable and testable, `python scraper.py` works standalone, as does every other file. `main.py` is the only thing that chains them together end-to-end.
+Run the tests with `python -m unittest discover tests`. They need no API key and send no email.
 
 ---
 
@@ -113,7 +118,8 @@ MULTI_RECIPIENT_MODE=true
 ### 3. Run the full pipeline
 
 ```bash
-python main.py
+python main.py          # daily digest
+python main.py weekly   # Sunday recap
 ```
 
 ### 4. Automate it
@@ -127,7 +133,7 @@ Add the same values as **Repository Secrets** under `Settings → Secrets and va
 A project is more than its code, here's the reasoning behind the choices that shaped this one.
 
 **Why not just use the biggest/most capable model available?**
-Filtering and summarization here are structured tasks — ranking and condensing, not open-ended reasoning. A large reasoning model was tested first and consistently timed out under the full article load; a lighter, purpose-fit model returns reliable results in a fraction of the time, at zero cost. Matching model size to task complexity, rather than defaulting to "biggest available," was a deliberate call.
+Ranking and summarizing are structured tasks, not open-ended reasoning. TRACE first moved to `llama-3.3-70b` for speed. When Groq deprecated it, TRACE switched to `gpt-oss-120b`, which can reason, so its reasoning effort is set to low.
 
 **Why migrate inference providers mid-build?**
 The original provider's free tier carried a very small monthly credit ceiling, discovered only once real usage patterns were tested — not a hypothetical concern, an actual constraint hit during development. Migrating to a provider with a more generous, request-based free tier solved this without introducing any cost.
@@ -154,10 +160,9 @@ Real projects break in real ways — a few of the more instructive ones from bui
 
 | Metric | Value |
 |---|---|
-| Sources aggregated | 5 |
-| Articles processed per run | ~50–55 |
-| Articles surfaced per digest | 5 |
-| Noise reduction rate | ~90% |
+| Sources aggregated | 12 |
+| Articles surfaced per digest | 5, plus up to 5 more |
+| Emails | 1 every morning, 1 recap on Sunday evening |
 | Monthly infrastructure cost | $0 |
 | Manual steps required after deployment | 0 |
 
@@ -165,10 +170,8 @@ Real projects break in real ways — a few of the more instructive ones from bui
 
 ## 🗺️ Roadmap
 
-- [ ] Weekly "everything that mattered but didn't make the cut" digest, pulling from a rolling historical archive
 - [ ] Lightweight faithfulness/verification pass on generated summaries
 - [ ] Quantitative quality metrics tracked per run (filter ratio, source diversity, summary consistency)
-- [ ] Additional sources via RSS
 
 ---
 

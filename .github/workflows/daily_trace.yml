@@ -2,8 +2,21 @@ name: TRACE Daily Digest
 
 on:
   schedule:
-    - cron: '00 0 * * *'
-  workflow_dispatch:  # allows manual trigger for testing
+    - cron: '00 0 * * *'    # every day, 5:30 AM IST: daily digest
+    - cron: '30 12 * * 0'   # Sunday, 6:00 PM IST: weekly recap
+  workflow_dispatch:  # manual run, with a choice of email
+    inputs:
+      mode:
+        description: Which email to send
+        type: choice
+        options: [daily, weekly]
+        default: daily
+
+permissions:
+  contents: write  # lets the last step save data/history.json
+
+concurrency:
+  group: trace
 
 jobs:
   run-trace:
@@ -23,10 +36,20 @@ jobs:
 
       - name: Run TRACE pipeline
         env:
+          MODE: ${{ inputs.mode || (github.event.schedule == '30 12 * * 0' && 'weekly') || 'daily' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           MULTI_RECIPIENT_MODE: ${{ secrets.MULTI_RECIPIENT_MODE }}
           HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
-        run: python main.py
+        run: python main.py "$MODE"
+
+      - name: Save history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || git commit -m "Update article history"
+          git pull --rebase
+          git push
