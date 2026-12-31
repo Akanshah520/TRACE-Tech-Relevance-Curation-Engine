@@ -349,7 +349,7 @@
   "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
   "url": "https://arxiv.org/abs/2612.47202",
   "description": "Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical problems. We assess the capabilities needed in computational condensed-matter physics and materials science, with the goal of predicting mat",
-  "sent": false
+  "sent": true
  },
  {
   "date": "2026-12-31",
@@ -381,7 +381,7 @@
   "title": "Looped-RSI: When the Consolidated Whole is Greater Than The Sum of Its parts",
   "url": "https://arxiv.org/abs/2612.47265",
   "description": "Recursive self-improvement (RSI) increasingly relies on branching search over populations of self-modified agents. We identify two structural limitations of this paradigm. First, useful progress can become fragmented across lineages: a population may accumulate complementary discoveries that are not",
-  "sent": false
+  "sent": true
  },
  {
   "date": "2026-12-31",
@@ -389,7 +389,7 @@
   "title": "Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents",
   "url": "https://arxiv.org/abs/2612.47277",
   "description": "Language Models have demonstrated capabilities in ontology engineering and related tasks, including ontology exploration, editing, and alignment. In this work, we present Semantic-Agent, an open-source framework that enables language model agents to work with ontologies within a shared persistent wo",
-  "sent": false
+  "sent": true
  },
  {
   "date": "2026-12-31",
@@ -405,6 +405,78 @@
   "title": "QuRepair: Diagnosis-Guided LLM Repair for Multi-Framework Quantum Software",
   "url": "https://arxiv.org/abs/2612.47351",
   "description": "Large language models (LLMs) have shown strong performance in classical program repair, but quantum programs introduce challenges arising from quantum-specific operations, semantics, and programming frameworks. We introduce QuRepair, a structured quantum-aware repair framework in which static linter",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "TechCrunch",
+  "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+  "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+  "description": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "TechCrunch",
+  "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+  "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+  "description": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "Ars Technica",
+  "title": "Politics overrules personal experience: partisanship and antidepressants",
+  "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+  "description": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "Ars Technica",
+  "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+  "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+  "description": "Five out of six times, the egg (including the yolk) was still intact after impact.",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "Ars Technica",
+  "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
+  "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
+  "description": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "Google DeepMind",
+  "title": "Dedicated cryptanalysis safeguards for Gemini",
+  "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "description": "",
+  "sent": true
+ },
+ {
+  "date": "2026-12-31",
+  "source": "GitHub Blog",
+  "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+  "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+  "description": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Bl",
+  "sent": false
+ },
+ {
+  "date": "2026-12-31",
+  "source": "GitHub Blog",
+  "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+  "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+  "description": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on T",
+  "sent": true
+ },
+ {
+  "date": "2026-12-31",
+  "source": "Simon Willison",
+  "title": "Datasette video advent calendar retrospective",
+  "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+  "description": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Proje",
   "sent": false
  }
 ]
