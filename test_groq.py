@@ -9,7 +9,7 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 headers = {"Authorization": f"Bearer {GROQ_API_KEY}"}
 
 payload = {
-    "model": "llama-3.3-70b-versatile",
+    "model": "openai/gpt-oss-120b",
     "messages": [{"role": "user", "content": "Say 'connection successful' and nothing else."}]
 }
 
